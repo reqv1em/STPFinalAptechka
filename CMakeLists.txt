@@ -12,9 +12,18 @@ if(PG_CONFIG)
 endif()
 find_package(PostgreSQL REQUIRED)
 
+find_path(FLTK_INCLUDE_DIR FL/Fl.H
+    HINTS /opt/homebrew/opt/fltk@1.3 /usr/local/opt/fltk@1.3 PATH_SUFFIXES include)
+find_library(FLTK_LIBRARY fltk
+    HINTS /opt/homebrew/opt/fltk@1.3 /usr/local/opt/fltk@1.3 PATH_SUFFIXES lib)
+if(NOT FLTK_INCLUDE_DIR OR NOT FLTK_LIBRARY)
+    message(FATAL_ERROR "FLTK development headers and library are required")
+endif()
+
 add_executable(medicine_cabinet
     src/main.cpp
     src/cli/Menu.cpp
+    src/gui/Window.cpp
     src/service/CabinetService.cpp
     src/repository/PostgresRepository.cpp
 )
@@ -23,5 +32,5 @@ set_target_properties(medicine_cabinet PROPERTIES
     CXX_STANDARD_REQUIRED ON
     CXX_EXTENSIONS OFF
 )
-target_include_directories(medicine_cabinet PRIVATE src)
-target_link_libraries(medicine_cabinet PRIVATE PostgreSQL::PostgreSQL)
+target_include_directories(medicine_cabinet PRIVATE src "${FLTK_INCLUDE_DIR}")
+target_link_libraries(medicine_cabinet PRIVATE PostgreSQL::PostgreSQL "${FLTK_LIBRARY}")

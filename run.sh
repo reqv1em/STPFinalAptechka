@@ -10,4 +10,4 @@ if [[ ! -x "$executable" ]]; then
 fi
 
 export PGDATABASE="${PGDATABASE:-medicine_cabinet}"
-exec "$executable"
+exec "$executable" "$@"
