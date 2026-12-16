@@ -1,11 +1,11 @@
-CREATE TABLE IF NOT EXISTS categories (
+CREATE TABLE IF NOT EXISTS storage_places (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name text NOT NULL UNIQUE CHECK (name <> '')
 );
 
-CREATE TABLE IF NOT EXISTS tasks (
+CREATE TABLE IF NOT EXISTS medicines (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    title text NOT NULL CHECK (title <> ''),
-    category_id integer NOT NULL REFERENCES categories (id),
-    done boolean NOT NULL DEFAULT false
+    name text NOT NULL CHECK (name <> ''),
+    quantity integer NOT NULL CHECK (quantity >= 0),
+    place_id integer NOT NULL REFERENCES storage_places (id)
 );
